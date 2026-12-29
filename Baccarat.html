@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>百家乐 · 简易版</title>
+    <title>延续余额 · 百家乐</title>
     <style>
         * {
             box-sizing: border-box;
             font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            user-select: none;
         }
 
         body {
-            background: linear-gradient(145deg, #0a1f2e 0%, #0b2b3b 100%);
+            background: linear-gradient(145deg, #0b2a1a 0%, #1a3f2a 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -22,685 +21,841 @@
         }
 
         .game-container {
-            background: #0f2a38;
+            background: rgba(10, 25, 18, 0.9);
+            backdrop-filter: blur(6px);
             border-radius: 48px;
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.7), inset 0 1px 4px rgba(255, 255, 255, 0.1);
-            padding: 28px 24px 32px;
-            max-width: 700px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 1px 3px rgba(255, 255, 200, 0.1);
+            border: 1px solid #5b8c5a;
+            max-width: 800px;
             width: 100%;
-            border: 1px solid #3e6d7e;
+            transition: all 0.2s;
         }
 
-        h1 {
-            text-align: center;
-            font-weight: 500;
-            letter-spacing: 6px;
-            color: #d4b87a;
-            text-shadow: 0 2px 0 #3a2818, 0 0 15px #c9a25e55;
-            margin: 0 0 20px 0;
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            word-break: keep-all;
-        }
-
-        /* 牌桌区域 */
-        .tableau {
+        .balance-area {
             display: flex;
             justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 28px;
+            align-items: center;
+            background: #1e3328;
+            border-radius: 100px;
+            padding: 8px 20px 8px 24px;
+            margin-bottom: 20px;
+            border: 1px solid #6f9e7a;
+            box-shadow: inset 0 2px 5px #00000030, 0 6px 12px #00000040;
+        }
+
+        .balance-label {
+            color: #cdd9c0;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .balance-value {
+            background: #0c1f15;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: #f5e56b;
+            text-shadow: 0 0 8px #ffd966, 0 2px 0 #3a2e00;
+            letter-spacing: 1px;
+            border: 1px solid #c9b25e;
+            box-shadow: inset 0 1px 5px #1e1a00, 0 4px 0 #2d2a1a;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .cards-area {
+            background: #16281e;
+            border-radius: 28px;
+            padding: 24px 18px;
+            margin-bottom: 24px;
+            border: 1px solid #477a5a;
+            box-shadow: inset 0 0 20px #0a130e;
+        }
+
+        .cards-row {
+            display: flex;
+            justify-content: space-around;
+            gap: 40px;
+            flex-wrap: wrap;
         }
 
         .hand {
-            background: #1e3f4b;
-            border-radius: 28px;
-            padding: 16px 8px;
-            flex: 1;
-            box-shadow: inset 0 0 0 1px #597f8b, 0 8px 0 #0a1b23;
-            transition: all 0.1s ease;
+            flex: 1 1 200px;
+            text-align: center;
         }
 
-        .hand-label {
-            text-align: center;
+        .hand-title {
+            font-size: 1.1rem;
             font-weight: 600;
+            color: #b9cfb2;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #e6d7b0;
-            font-size: 1.3rem;
-            margin-top: -8px;
-            margin-bottom: 12px;
-            text-shadow: 0 2px 0 #1a2d34;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 2px black;
         }
 
         .cards {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 6px;
+            gap: 8px;
             min-height: 120px;
-            flex-wrap: wrap;
-            padding: 0 6px;
+            background: #0e1d15;
+            border-radius: 20px;
+            padding: 18px 10px;
+            border: 1px solid #3b674b;
+            box-shadow: inset 0 4px 8px #00000060;
         }
 
-        /* 扑克牌样式 */
         .card {
-            width: 74px;
+            width: 70px;
             height: 100px;
-            background: #f5f3ef;
-            border-radius: 12px;
+            background: #f5f5f0;
+            border-radius: 10px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            box-shadow: 0 6px 0 #5f4e3e, 0 10px 12px rgba(0, 0, 0, 0.4);
+            justify-content: center;
             font-weight: 800;
-            font-size: 2.2rem;
-            transition: transform 0.15s;
-            border: 1px solid #d9c7ad;
+            box-shadow: 0 8px 0 #2e2e2e, 0 10px 12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ddd;
+            transition: transform 0.1s;
+            font-size: 1.8rem;
+            line-height: 1;
+            color: #111;
             position: relative;
-            color: #1f1f1f;
-            transform-origin: center;
         }
 
         .card.red {
-            color: #b32b2b;
+            color: #c33;
         }
 
         .card.black {
-            color: #1e1e1e;
+            color: #111;
         }
 
-        /* 花色小标 */
-        .card::before {
-            content: attr(data-suit);
-            position: absolute;
-            top: 6px;
-            left: 10px;
-            font-size: 1.2rem;
-            opacity: 0.8;
+        .card .suit {
+            font-size: 1.8rem;
+            margin-top: 6px;
         }
 
-        .card::after {
-            content: attr(data-suit);
-            position: absolute;
-            bottom: 6px;
-            right: 10px;
-            font-size: 1.2rem;
-            opacity: 0.8;
-            transform: rotate(180deg);
+        .card .rank {
+            font-size: 2rem;
+            font-weight: 900;
         }
 
-        /* 玩家/庄家分数显示 */
-        .score-box {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 10px;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: #f2e5c7;
-            background: #0d202a;
-            padding: 6px 16px;
-            border-radius: 40px;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-            box-shadow: inset 0 0 6px #142e38, 0 2px 0 #18323d;
-        }
-
-        .score-value {
-            color: #f7d98c;
-            min-width: 40px;
-            text-align: center;
-            font-weight: 800;
-        }
-
-        /* 控制面板 */
-        .controls {
-            background: #0a1f2a;
-            border-radius: 100px;
-            padding: 18px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px 24px;
-            margin-top: 24px;
-            box-shadow: inset 0 5px 8px #041016, 0 10px 0 #030b10;
-        }
-
-        .bet-area {
+        .card.placeholder {
+            background: #1e2e24;
+            box-shadow: inset 0 0 0 2px #2e4d3a;
+            border: 1px dashed #5f8b6d;
+            color: #2e4d3a;
+            font-size: 2rem;
             display: flex;
             align-items: center;
-            gap: 10px;
-            color: #dbcbaa;
-            font-weight: 500;
-            text-transform: uppercase;
+            justify-content: center;
+            box-shadow: none;
+            font-weight: 400;
+            color: #4a6b58;
+        }
+
+        .card.placeholder::after {
+            content: "?";
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 16px;
+            padding: 0 10px;
+        }
+
+        .score-badge {
+            background: #1b2f23;
+            border-radius: 60px;
+            padding: 8px 26px;
+            border: 1px solid #6b9a7a;
+            color: #e9f3dd;
+            font-weight: 700;
+            font-size: 1.1rem;
             letter-spacing: 1px;
-            font-size: 0.9rem;
+            box-shadow: inset 0 1px 6px #00000080;
+        }
+
+        .score-badge span {
+            font-weight: 900;
+            font-size: 1.6rem;
+            margin-left: 8px;
+            color: #f3d86b;
+        }
+
+        .bet-section {
+            background: #0f2018;
+            border-radius: 40px;
+            padding: 22px 20px;
+            border: 1px solid #436b50;
+            box-shadow: inset 0 2px 10px #00000050;
+            margin-bottom: 16px;
+        }
+
+        .bet-options {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
         }
 
         .bet-btn {
-            background: #294f5e;
+            background: #1e3a2b;
             border: none;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
-            padding: 10px 24px;
+            padding: 16px 36px;
             border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #d4e6c7;
             cursor: pointer;
-            box-shadow: 0 4px 0 #0a1e26, 0 5px 10px black;
-            transition: 0.08s linear;
+            transition: all 0.15s;
+            box-shadow: 0 8px 0 #0a130e, 0 8px 16px #00000060;
+            border: 1px solid #5e916e;
+            text-transform: uppercase;
             letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            border: 1px solid #3e7a8b;
+            flex: 0 1 auto;
         }
 
-        .bet-btn:active {
+        .bet-btn.active {
+            background: #3d7a5a;
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #0a1e26, 0 5px 10px black;
+            box-shadow: 0 4px 0 #0a130e, 0 8px 16px #00000060;
+            border-color: #b9e6b0;
+            color: #ffffff;
+            text-shadow: 0 0 6px #aeffae;
         }
 
         .bet-btn:disabled {
-            opacity: 0.5;
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #0a1e26;
-            pointer-events: none;
-            filter: grayscale(0.6);
-        }
-
-        .bet-btn.player-btn {
-            background: #3b6b4b;
-            border-color: #63a37c;
-        }
-
-        .bet-btn.banker-btn {
-            background: #8b3e3e;
-            border-color: #c96b6b;
-        }
-
-        .bet-btn.draw-btn {
-            background: #a57c4b;
-            border-color: #dbb478;
-        }
-
-        .bankroll {
-            background: #1a3743;
-            padding: 10px 18px;
-            border-radius: 40px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 600;
-            color: #f0e2c0;
-            box-shadow: inset 0 2px 6px #051016;
-            font-size: 1.1rem;
-        }
-
-        .bankroll span {
-            color: #fbd98b;
-            font-size: 1.5rem;
-            font-weight: 800;
-            min-width: 60px;
-            text-align: right;
-        }
-
-        .reset-btn {
-            background: #3a444e;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 40px;
-            color: #dfd6c0;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #1a2127, 0 4px 8px black;
-            transition: 0.08s;
-            border: 1px solid #5f6b78;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
-        }
-
-        .reset-btn:active {
+            opacity: 0.4;
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #1a2127, 0 4px 8px black;
+            box-shadow: 0 4px 0 #0a130e;
+            cursor: not-allowed;
         }
 
-        .result-message {
-            text-align: center;
-            background: #d9c2851a;
-            border-radius: 40px;
-            padding: 12px;
-            margin-top: 22px;
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: #ecd69c;
-            text-shadow: 0 2px 0 #1a1f22;
-            letter-spacing: 1px;
-            border: 1px solid #816e3e50;
-            min-height: 64px;
+        .bet-amount-area {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
-        .highlight {
-            animation: pulse 1s infinite alternate;
+        .bet-amount-label {
+            color: #bbcba8;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
         }
 
-        @keyframes pulse {
-            from { box-shadow: 0 0 0 0 #e6c27a; }
-            to { box-shadow: 0 0 12px 4px #e6c27a; }
+        .bet-input {
+            background: #0b1a10;
+            border: 2px solid #507a5e;
+            border-radius: 40px;
+            padding: 14px 24px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            width: 140px;
+            text-align: center;
+            color: #f3e17b;
+            outline: none;
+            box-shadow: inset 0 4px 8px #00000050;
         }
 
-        /* 适配小屏 */
-        @media (max-width: 550px) {
-            .game-container { padding: 18px; }
-            .card { width: 58px; height: 80px; font-size: 1.8rem; }
-            .card::before, .card::after { font-size: 0.9rem; }
-            .hand-label { font-size: 1rem; }
-            .bet-btn { padding: 8px 16px; font-size: 0.9rem; }
-            .bankroll { font-size: 0.9rem; padding: 8px 12px; }
-            .controls { gap: 12px; }
+        .bet-input:focus {
+            border-color: #bbd99b;
+        }
+
+        .bet-input:disabled {
+            opacity: 0.5;
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+        }
+
+        .quick-btn {
+            background: #172e21;
+            border: 1px solid #4f7a5b;
+            border-radius: 30px;
+            padding: 10px 18px;
+            font-weight: 700;
+            color: #cbddb5;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #0a130e;
+            transform: translateY(-2px);
+        }
+
+        .quick-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0a130e;
+        }
+
+        .quick-btn:disabled {
+            opacity: 0.4;
+            transform: translateY(0px);
+            box-shadow: 0 2px 0 #0a130e;
+            cursor: not-allowed;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: #d9b13b;
+            border: none;
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #1d2e1b;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 8px 0 #7a5f1e, 0 8px 16px #00000070;
+            border: 1px solid #f3da7c;
+            letter-spacing: 1px;
+            flex: 0 1 auto;
+            text-transform: uppercase;
+        }
+
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #7a5f1e, 0 6px 12px #00000070;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.4;
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #7a5f1e;
+            cursor: not-allowed;
+            background: #8b8b6b;
+        }
+
+        .reset-btn {
+            background: #3d4a3f;
+            box-shadow: 0 6px 0 #1b241d;
+            color: #e3e7d3;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border: 1px solid #7d9b7d;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 2.5rem;
+            color: #e9d88b;
+            text-shadow: 0 2px 3px black;
+            letter-spacing: 0.5px;
+        }
+
+        .result-badge {
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin-left: 8px;
+        }
+
+        .footer {
+            margin-top: 16px;
+            font-size: 0.75rem;
+            color: #6c8b72;
+            text-align: center;
+            border-top: 1px solid #2e4a35;
+            padding-top: 14px;
         }
     </style>
 </head>
 <body>
 <div class="game-container">
-    <h1>百家乐</h1>
+    <!-- 余额显示，延续上一局 -->
+    <div class="balance-area">
+        <span class="balance-label">💰 虚拟余额</span>
+        <span class="balance-value" id="balanceDisplay">1000</span>
+    </div>
 
-    <!-- 牌桌 -->
-    <div class="tableau">
-        <!-- 闲家 (Player) -->
-        <div class="hand">
-            <div class="hand-label">闲家</div>
-            <div class="cards" id="player-cards"></div>
-            <div class="score-box">
-                <span>点数</span>
-                <span class="score-value" id="player-score">0</span>
+    <!-- 牌面区域 -->
+    <div class="cards-area">
+        <div class="cards-row">
+            <div class="hand">
+                <div class="hand-title">庄家</div>
+                <div class="cards" id="playerCards">
+                    <!-- 动态生成牌 -->
+                </div>
+            </div>
+            <div class="hand">
+                <div class="hand-title">闲家</div>
+                <div class="cards" id="bankerCards">
+                    <!-- 动态生成牌 -->
+                </div>
             </div>
         </div>
-
-        <!-- 庄家 (Banker) -->
-        <div class="hand">
-            <div class="hand-label">庄家</div>
-            <div class="cards" id="banker-cards"></div>
-            <div class="score-box">
-                <span>点数</span>
-                <span class="score-value" id="banker-score">0</span>
-            </div>
+        <div class="score-row">
+            <div class="score-badge">庄家点数 <span id="playerScore">0</span></div>
+            <div class="score-badge">闲家点数 <span id="bankerScore">0</span></div>
         </div>
     </div>
 
-    <!-- 资金与下注 -->
-    <div class="controls">
-        <div class="bankroll">
-            💰 余额 <span id="bankroll-amount">1000</span>
+    <!-- 下注区域 -->
+    <div class="bet-section">
+        <div class="bet-options">
+            <button class="bet-btn" id="betPlayerBtn" data-bet="player">🎴 闲</button>
+            <button class="bet-btn" id="betBankerBtn" data-bet="banker">🏦 庄</button>
+            <button class="bet-btn" id="betTieBtn" data-bet="tie">🤝 和</button>
         </div>
-        <div class="bet-area">
-            <button class="bet-btn player-btn" id="bet-player" data-bet="player">闲赢</button>
-            <button class="bet-btn banker-btn" id="bet-banker" data-bet="banker">庄赢</button>
-            <button class="bet-btn draw-btn" id="bet-draw" data-bet="draw">和局</button>
+
+        <div class="bet-amount-area">
+            <span class="bet-amount-label">下注金额</span>
+            <input type="number" id="betAmountInput" class="bet-input" value="50" min="1" step="1" placeholder="金额">
+            <div class="quick-amounts">
+                <button class="quick-btn" data-quick="10">+10</button>
+                <button class="quick-btn" data-quick="50">+50</button>
+                <button class="quick-btn" data-quick="100">+100</button>
+            </div>
         </div>
-        <button class="reset-btn" id="reset-game">🔄 重新开始</button>
+
+        <div class="action-buttons">
+            <button class="action-btn" id="dealBtn">发牌</button>
+            <button class="action-btn reset-btn" id="resetBalanceBtn">重置余额</button>
+        </div>
     </div>
 
-    <!-- 结果消息 -->
-    <div class="result-message" id="result-message">下注并开始</div>
+    <div class="message" id="messageArea">选择下注，然后发牌</div>
+    <div class="footer">虚拟币仅供娱乐 · 余额自动延续</div>
 </div>
 
 <script>
     (function() {
         // ---------- 游戏状态 ----------
-        let bankroll = 1000;          // 可用余额
-        let currentBet = null;        // 当前下注类型: 'player', 'banker', 'draw'
-        let betAmount = 100;          // 固定下注额 (简单起见固定100)
-        let playerCards = [];         // 闲家牌数组
-        let bankerCards = [];         // 庄家牌数组
-        let gameActive = false;       // 是否已经发牌/游戏进行中 (用于防止重复下注)
+        // 余额：优先从 localStorage 读取，否则初始 1000
+        let balance = 1000;
+        const STORAGE_KEY = 'baccarat_balance';
 
-        // 牌面定义 (百家乐点数: A=1, 2-9正常, 10/J/Q/K=0)
-        const SUITS = ['♠', '♥', '♣', '♦'];
-        const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-
-        // ---------- DOM 元素 ----------
-        const playerCardsEl = document.getElementById('player-cards');
-        const bankerCardsEl = document.getElementById('banker-cards');
-        const playerScoreEl = document.getElementById('player-score');
-        const bankerScoreEl = document.getElementById('banker-score');
-        const bankrollEl = document.getElementById('bankroll-amount');
-        const resultMsgEl = document.getElementById('result-message');
-        const betPlayerBtn = document.getElementById('bet-player');
-        const betBankerBtn = document.getElementById('bet-banker');
-        const betDrawBtn = document.getElementById('bet-draw');
-        const resetBtn = document.getElementById('reset-game');
-
-        // 所有下注按钮
-        const betButtons = [betPlayerBtn, betBankerBtn, betDrawBtn];
-
-        // ---------- 工具函数 ----------
-        // 从牌堆随机抽一张牌 (返回对象 {rank, suit, value})
-        function drawRandomCard() {
-            const suit = SUITS[Math.floor(Math.random() * SUITS.length)];
-            const rank = RANKS[Math.floor(Math.random() * RANKS.length)];
-            let value;
-            if (rank === 'A') value = 1;
-            else if (rank === '10' || rank === 'J' || rank === 'Q' || rank === 'K') value = 0;
-            else value = parseInt(rank, 10);  // 2-9
-            return { rank, suit, value };
-        }
-
-        // 计算一手牌的总点数 (百家乐规则: 只取个位数)
-        function calculateScore(cards) {
-            const total = cards.reduce((sum, card) => sum + card.value, 0);
-            return total % 10;
-        }
-
-        // 渲染牌面到指定容器
-        function renderCards(container, cards) {
-            container.innerHTML = '';
-            cards.forEach(card => {
-                const cardEl = document.createElement('div');
-                cardEl.className = 'card';
-                // 红色花色: 红桃♥ 方块♦
-                const isRed = card.suit === '♥' || card.suit === '♦';
-                cardEl.classList.add(isRed ? 'red' : 'black');
-                // 显示点数 + 花色
-                // 对于10/J/Q/K，显示为 "10","J","Q","K"
-                cardEl.textContent = card.rank;
-                // 设置data-suit属性用于伪元素显示花色小标
-                cardEl.setAttribute('data-suit', card.suit);
-                container.appendChild(cardEl);
-            });
-        }
-
-        // 更新UI中的点数和余额
-        function updateScoresAndBankroll() {
-            const playerScore = calculateScore(playerCards);
-            const bankerScore = calculateScore(bankerCards);
-            playerScoreEl.textContent = playerScore;
-            bankerScoreEl.textContent = bankerScore;
-            bankrollEl.textContent = bankroll;
-        }
-
-        // 清空所有牌和状态 (保留余额)
-        function clearTable() {
-            playerCards = [];
-            bankerCards = [];
-            renderCards(playerCardsEl, []);
-            renderCards(bankerCardsEl, []);
-            playerScoreEl.textContent = '0';
-            bankerScoreEl.textContent = '0';
-            gameActive = false;
-            // 不清除 currentBet，但禁用下注按钮的逻辑由其他函数处理
-        }
-
-        // 启用/禁用下注按钮 (根据游戏状态和余额)
-        function setBetButtonsEnabled(enabled) {
-            betButtons.forEach(btn => {
-                if (enabled) {
-                    btn.disabled = false;
-                } else {
-                    btn.disabled = true;
+        // 加载保存的余额
+        function loadBalance() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved !== null) {
+                const parsed = parseInt(saved, 10);
+                if (!isNaN(parsed) && parsed >= 0) {
+                    balance = parsed;
                 }
-            });
-        }
-
-        // 根据余额刷新按钮状态 (如果余额不足则禁用)
-        function refreshButtonsBasedOnBankroll() {
-            if (bankroll < betAmount) {
-                // 余额不足，不能下注，但如果游戏已结束且没下注？我们允许重新开始或重置，但下注按钮禁用。
-                // 但游戏进行中也不可下注，所以统一禁用
-                setBetButtonsEnabled(false);
-                return;
-            }
-            // 若游戏未激活（可以下注），且余额足够，则启用所有下注按钮
-            if (!gameActive && bankroll >= betAmount) {
-                setBetButtonsEnabled(true);
             } else {
-                // 游戏进行中 (已经下注发牌) 或者 余额不足
-                setBetButtonsEnabled(false);
+                balance = 1000;
             }
+            updateBalanceDisplay();
         }
 
-        // 重置游戏状态 (但保留余额)
-        function resetGame() {
-            // 如果当前有未结算的下注，不退还 (因为没有下注了)
-            // 但重置会清空桌面和当前下注
-            clearTable();
-            currentBet = null;
-            // 恢复所有按钮状态
-            refreshButtonsBasedOnBankroll();
-            // 如果余额为0，显示提示
-            if (bankroll <= 0) {
-                resultMsgEl.textContent = '余额不足，请重置游戏或增加筹码(点击重新开始)';
+        // 保存余额到 localStorage
+        function saveBalance() {
+            localStorage.setItem(STORAGE_KEY, balance);
+        }
+
+        // 更新余额显示
+        function updateBalanceDisplay() {
+            document.getElementById('balanceDisplay').textContent = balance;
+        }
+
+        // 当前下注选项: null, 'player', 'banker', 'tie'
+        let currentBetType = null;
+        // 是否已经下注（锁定下注选项）
+        let betPlaced = false;
+        // 当前牌局是否结束 (发牌后为 true, 重新下注前重置)
+        let roundFinished = false;
+        // 游戏进行中状态 (防止连续发牌)
+        let gameInProgress = false;
+
+        // 牌堆 (每次发牌前重新生成)
+        let deck = [];
+
+        // DOM 元素
+        const playerCardsDiv = document.getElementById('playerCards');
+        const bankerCardsDiv = document.getElementById('bankerCards');
+        const playerScoreSpan = document.getElementById('playerScore');
+        const bankerScoreSpan = document.getElementById('bankerScore');
+        const messageArea = document.getElementById('messageArea');
+        const betPlayerBtn = document.getElementById('betPlayerBtn');
+        const betBankerBtn = document.getElementById('betBankerBtn');
+        const betTieBtn = document.getElementById('betTieBtn');
+        const betAmountInput = document.getElementById('betAmountInput');
+        const dealBtn = document.getElementById('dealBtn');
+        const resetBalanceBtn = document.getElementById('resetBalanceBtn');
+        const quickBtns = document.querySelectorAll('.quick-btn');
+
+        // ---------- 辅助函数 ----------
+        // 生成一副牌 (百家乐使用6-8副牌，这里简化用1副，但保证随机性)
+        function generateDeck() {
+            const suits = ['♠', '♥', '♣', '♦'];
+            const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            const newDeck = [];
+            for (let suit of suits) {
+                for (let rank of ranks) {
+                    newDeck.push({ suit, rank });
+                }
+            }
+            return newDeck;
+        }
+
+        // 洗牌 (Fisher-Yates)
+        function shuffleDeck(deckArray) {
+            for (let i = deckArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deckArray[i], deckArray[j]] = [deckArray[j], deckArray[i]];
+            }
+            return deckArray;
+        }
+
+        // 计算牌面点数 (A=1, 2-9按面值, 10/J/Q/K=0)
+        function cardValue(rank) {
+            if (rank === 'A') return 1;
+            if (['2', '3', '4', '5', '6', '7', '8', '9'].includes(rank)) return parseInt(rank, 10);
+            return 0; // 10, J, Q, K
+        }
+
+        // 计算手牌总点数 (模10)
+        function calculateScore(cards) {
+            let sum = 0;
+            for (let card of cards) {
+                sum += cardValue(card.rank);
+            }
+            return sum % 10;
+        }
+
+        // 渲染卡牌到指定容器
+        function renderCards(container, cards, placeholderCount = 0) {
+            container.innerHTML = '';
+            // 如果有真实牌
+            if (cards && cards.length > 0) {
+                cards.forEach(card => {
+                    const cardEl = document.createElement('div');
+                    cardEl.className = `card ${(card.suit === '♥' || card.suit === '♦') ? 'red' : 'black'}`;
+                    cardEl.innerHTML = `
+                        <div class="rank">${card.rank}</div>
+                        <div class="suit">${card.suit}</div>
+                    `;
+                    container.appendChild(cardEl);
+                });
             } else {
-                resultMsgEl.textContent = '下注并开始';
+                // 显示占位符
+                for (let i = 0; i < placeholderCount; i++) {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'card placeholder';
+                    container.appendChild(placeholder);
+                }
             }
         }
 
-        // 完全重置 (余额恢复初始1000)
-        function fullReset() {
-            bankroll = 1000;
-            bankrollEl.textContent = bankroll;
-            clearTable();
-            currentBet = null;
-            setBetButtonsEnabled(true);   // 余额充足，可以下注
-            resultMsgEl.textContent = '下注并开始';
-            // 清除所有高亮
-            betButtons.forEach(btn => btn.classList.remove('highlight'));
+        // 重置牌面显示 (显示两个占位符)
+        function resetCardDisplay() {
+            renderCards(playerCardsDiv, [], 2);
+            renderCards(bankerCardsDiv, [], 2);
+            playerScoreSpan.textContent = '0';
+            bankerScoreSpan.textContent = '0';
         }
 
-        // ---------- 核心逻辑: 发牌与结算 ----------
-        // 下注处理 (由按钮点击触发)
-        function placeBet(betType) {
-            // 如果游戏已经激活或者余额不足，不能下注
-            if (gameActive) {
-                resultMsgEl.textContent = '牌局进行中，请等待结算';
+        // 更新下注按钮激活状态
+        function updateBetButtons() {
+            betPlayerBtn.classList.remove('active');
+            betBankerBtn.classList.remove('active');
+            betTieBtn.classList.remove('active');
+            if (currentBetType === 'player') betPlayerBtn.classList.add('active');
+            else if (currentBetType === 'banker') betBankerBtn.classList.add('active');
+            else if (currentBetType === 'tie') betTieBtn.classList.add('active');
+        }
+
+        // 启用/禁用下注相关控件
+        function setBettingEnabled(enabled) {
+            const disabled = !enabled;
+            betPlayerBtn.disabled = disabled;
+            betBankerBtn.disabled = disabled;
+            betTieBtn.disabled = disabled;
+            betAmountInput.disabled = disabled;
+            quickBtns.forEach(btn => btn.disabled = disabled);
+            // 发牌按钮只在没有下注且未结束且余额足够时启用 (由调用方控制)
+        }
+
+        // 重置下注选项 (解锁下注)
+        function resetBettingState() {
+            currentBetType = null;
+            betPlaced = false;
+            roundFinished = false;
+            updateBetButtons();
+            setBettingEnabled(true);
+            // 不清空金额输入
+        }
+
+        // 检查余额是否足够下注
+        function canAffordBet(amount) {
+            return balance >= amount && amount > 0;
+        }
+
+        // ---------- 游戏逻辑: 百家乐发牌 ----------
+        function dealBaccarat() {
+            if (gameInProgress) return;
+            if (!currentBetType) {
+                messageArea.textContent = '⚠️ 请先选择下注区域 (闲/庄/和)';
                 return;
             }
-            if (bankroll < betAmount) {
-                resultMsgEl.textContent = '余额不足，无法下注';
-                refreshButtonsBasedOnBankroll();
+            if (betPlaced) {
+                messageArea.textContent = '⏳ 本局已下注，请等待发牌结果';
+                return;
+            }
+            const betAmount = parseInt(betAmountInput.value, 10);
+            if (isNaN(betAmount) || betAmount <= 0) {
+                messageArea.textContent = '⚠️ 请输入有效的下注金额 (正整数)';
+                return;
+            }
+            if (!canAffordBet(betAmount)) {
+                messageArea.textContent = `❌ 余额不足！当前余额 ${balance}，下注 ${betAmount}`;
                 return;
             }
 
-            // 扣除下注金额
-            bankroll -= betAmount;
-            bankrollEl.textContent = bankroll;
+            // 锁定下注，扣款，标记下注已下
+            betPlaced = true;
+            gameInProgress = true;
+            balance -= betAmount;
+            updateBalanceDisplay();
+            saveBalance(); // 余额变化立即保存
 
-            // 记录下注类型
-            currentBet = betType;
+            // 禁用下注按钮和输入
+            setBettingEnabled(false);
+            dealBtn.disabled = true;
 
-            // 开始发牌
-            dealCards();
+            // 洗牌发牌
+            deck = generateDeck();
+            shuffleDeck(deck);
 
-            // 游戏激活，禁用下注按钮
-            gameActive = true;
-            setBetButtonsEnabled(false);
-        }
-
-        // 发牌并结算
-        function dealCards() {
-            // 清空桌面 (保留余额)
-            playerCards = [];
-            bankerCards = [];
-            renderCards(playerCardsEl, []);
-            renderCards(bankerCardsEl, []);
-
-            // 初始发牌: 闲家2张, 庄家2张 (交替发牌但结果一样)
-            // 闲家第一张
-            playerCards.push(drawRandomCard());
-            // 庄家第一张
-            bankerCards.push(drawRandomCard());
-            // 闲家第二张
-            playerCards.push(drawRandomCard());
-            // 庄家第二张
-            bankerCards.push(drawRandomCard());
+            // 发牌顺序: 闲、庄、闲、庄 (标准百家乐前四张)
+            const playerHand = [deck.pop(), deck.pop()];
+            const bankerHand = [deck.pop(), deck.pop()];
 
             // 计算初始点数
-            let playerScore = calculateScore(playerCards);
-            let bankerScore = calculateScore(bankerCards);
+            let playerScore = calculateScore(playerHand);
+            let bankerScore = calculateScore(bankerHand);
 
-            // 根据百家乐补牌规则 (简化版，仅用于演示，补牌规则不完全但足够有趣)
-            // 实际百家乐规则较复杂，这里做简单处理: 如果闲家点数0-5，则补一张；庄家根据闲家补牌情况决定。
-            // 但我们更简单的实现: 根据点数决定是否补牌 (不严格按规则，但让游戏有变化)
-            // 闲家点数0-5 补一张 (但最多3张牌)
-            if (playerCards.length === 2 && (playerScore === 0 || playerScore === 1 || playerScore === 2 ||
-                playerScore === 3 || playerScore === 4 || playerScore === 5)) {
-                playerCards.push(drawRandomCard());
-                playerScore = calculateScore(playerCards);
+            // 根据百家乐规则补牌 (简化版: 闲家先补，然后庄家根据规则补)
+            // 闲家补牌规则: 如果点数 0-5 补一张，6-7 不补，8-9 天牌不补
+            let playerThirdCard = null;
+if (playerScore <= 5 && playerScore !== 8 && playerScore !== 9) {
+                playerThirdCard = deck.pop();
+                playerHand.push(playerThirdCard);
+                playerScore = calculateScore(playerHand);
             }
 
-            // 庄家补牌：基于庄家当前点数，以及闲家补牌后的点数 (简化决策)
-            // 如果庄家点数0-4必补，5看闲家第三张，这里为了简单: 如果庄家点数<=4 或者 (庄家点数==5 && 闲家补牌后点数>=6) 等等。
-            // 但为了简单，我们直接: 如果庄家点数 <= 4, 或者(庄家点数==5 && 闲家点数>=6) 等等。
-            // 但更简单的: 如果庄家点数 <= 4 就补一张；否则不补。 这样代码简洁。
-            // 但为了有点意思，再多点变化: 如果庄家点数<=4 补一张；如果庄家点数==5 且 闲家点数>=6也补？ 
-            // 但这里我们就采用经典简化: 庄家点数<=4补一张，否则不补。 这样容易理解。
-            if (bankerCards.length === 2 && bankerScore <= 4) {
-                bankerCards.push(drawRandomCard());
-                bankerScore = calculateScore(bankerCards);
+            // 庄家补牌规则 (基于闲家补牌后的情况，标准规则)
+            let bankerThirdCard = null;
+            if (bankerScore <= 5 && bankerScore !== 8 && bankerScore !== 9) {
+                // 如果闲家没有补牌 (即闲家天牌或点数6-7)，庄家简单规则: 0-5补牌
+                if (playerThirdCard === null) {
+                    // 闲家未补牌，庄家点数0-5补牌
+                    if (bankerScore <= 5) {
+                        bankerThirdCard = deck.pop();
+                        bankerHand.push(bankerThirdCard);
+                        bankerScore = calculateScore(bankerHand);
+                    }
+                } else {
+                    // 闲家补了第三张牌，使用标准庄家补牌规则
+                    const thirdCardValue = cardValue(playerThirdCard.rank);
+                    // 根据庄家当前点数和闲家第三张牌决定
+                    const shouldBankerDraw = (function() {
+                        if (bankerScore === 0 || bankerScore === 1 || bankerScore === 2) return true;
+                        if (bankerScore === 3) return thirdCardValue !== 8; // 闲家第三张不是8则补
+                        if (bankerScore === 4) return thirdCardValue >= 2 && thirdCardValue <= 7;
+                        if (bankerScore === 5) return thirdCardValue >= 4 && thirdCardValue <= 7;
+                        if (bankerScore === 6) return thirdCardValue === 6 || thirdCardValue === 7;
+                        return false; // 7,8,9 不补
+                    })();
+                    if (shouldBankerDraw) {
+                        bankerThirdCard = deck.pop();
+                        bankerHand.push(bankerThirdCard);
+                        bankerScore = calculateScore(bankerHand);
+                    }
+                }
             }
 
-            // 渲染牌面
-            renderCards(playerCardsEl, playerCards);
-            renderCards(bankerCardsEl, bankerCards);
+            // 重新计算最终点数 (以防万一)
+            playerScore = calculateScore(playerHand);
+            bankerScore = calculateScore(bankerHand);
 
-            // 更新点数显示
-            playerScoreEl.textContent = playerScore;
-            bankerScoreEl.textContent = bankerScore;
+            // 渲染牌面和点数
+            renderCards(playerCardsDiv, playerHand);
+            renderCards(bankerCardsDiv, bankerHand);
+            playerScoreSpan.textContent = playerScore;
+            bankerScoreSpan.textContent = bankerScore;
 
-            // 结算
-            settleBet(playerScore, bankerScore);
+            // 判定胜负
+            let result = ''; // 'player', 'banker', 'tie'
+            if (playerScore > bankerScore) result = 'player';
+            else if (bankerScore > playerScore) result = 'banker';
+            else result = 'tie';
+
+            // 派彩
+            let payout = 0;
+            let outcomeMessage = '';
+
+            // 根据下注类型计算
+            if (currentBetType === 'player') {
+                if (result === 'player') {
+                    payout = betAmount * 2;  // 1:1 赔付 本金+盈利
+                    outcomeMessage = `🎉 闲家赢！赢得 ${betAmount} 虚拟币`;
+                } else if (result === 'tie') {
+                    payout = betAmount;      // 和局退还本金
+                    outcomeMessage = `🤝 和局，退还下注 ${betAmount}`;
+                } else {
+                    payout = 0;
+                    outcomeMessage = `😞 庄家赢，失去下注 ${betAmount}`;
+                }
+            } else if (currentBetType === 'banker') {
+                if (result === 'banker') {
+                    payout = betAmount * 2;  // 标准赔率1:1 (简化，忽略佣金)
+                    outcomeMessage = `🎉 庄家赢！赢得 ${betAmount} 虚拟币`;
+                } else if (result === 'tie') {
+                    payout = betAmount;      // 和局退还本金
+                    outcomeMessage = `🤝 和局，退还下注 ${betAmount}`;
+                } else {
+                    payout = 0;
+                    outcomeMessage = `😞 闲家赢，失去下注 ${betAmount}`;
+                }
+            } else if (currentBetType === 'tie') {
+                if (result === 'tie') {
+                    payout = betAmount * 9;  // 和局通常1赔8，加上本金共9倍 (简化)
+                    outcomeMessage = `🎉 和局！赢得 ${betAmount * 8} 虚拟币 (1:8)`;
+                } else {
+                    payout = 0;
+                    outcomeMessage = `😞 非和局，失去下注 ${betAmount}`;
+                }
+            }
+
+            // 将派彩加到余额 (如果payout>0)
+            if (payout > 0) {
+                balance += payout;
+                updateBalanceDisplay();
+                saveBalance();
+            }
+
+            // 显示消息
+            messageArea.textContent = outcomeMessage;
+
+            // 游戏结束，标记roundFinished, 解锁下注 (但下注类型保留清空)
+            roundFinished = true;
+            gameInProgress = false;
+            // 解锁下注控件，但清空下注类型，让玩家重新选择
+            currentBetType = null;
+            betPlaced = false;
+            updateBetButtons();
+            setBettingEnabled(true);
+            // 发牌按钮重新启用, 但需要检查是否有下注类型和余额
+            dealBtn.disabled = false;
+
+            // 如果余额归零，提醒
+            if (balance <= 0) {
+                messageArea.textContent += ' ⚠️ 余额已归零，点击"重置余额"继续游戏。';
+            }
         }
 
-        // 结算下注
-        function settleBet(playerScore, bankerScore) {
-            let resultText = '';
-            let winAmount = 0;      // 赢得的金额 (含本金返还)
-            let loseAmount = 0;     // 输掉的金额 (已从余额扣除，无需再扣)
-            let push = false;       // 和局退回本金
-
-            // 判断输赢
-            if (playerScore > bankerScore) {
-                // 闲赢
-                if (currentBet === 'player') {
-                    // 闲赢赔率1:1 (本金返还+等额盈利) 即赢得2倍下注额? 通常百家乐闲赢1赔1，即下注100返还200(含本金)。 我们已扣本金，所以应该加回200。
-                    winAmount = betAmount * 2;   // 本金+盈利
-                    resultText = '🎉 闲家赢！你赢了 ' + betAmount + ' 筹码';
-                } else if (currentBet === 'banker') {
-                    // 庄赢，但下注闲，输掉本金(已扣)
-                    resultText = '😞 闲家赢，你输了 ' + betAmount + ' 筹码';
-                } else if (currentBet === 'draw') {
-                    // 下注和局，但闲赢，输掉
-                    resultText = '😞 闲家赢，和局下注输掉 ' + betAmount + ' 筹码';
-                }
-            } else if (bankerScore > playerScore) {
-                // 庄赢
-                if (currentBet === 'banker') {
-                    // 庄赢通常赔率1:1 (有些规则抽水，这里简化不抽水)
-                    winAmount = betAmount * 2;
-                    resultText = '🎉 庄家赢！你赢了 ' + betAmount + ' 筹码';
-                } else if (currentBet === 'player') {
-                    resultText = '😞 庄家赢，你输了 ' + betAmount + ' 筹码';
-                } else if (currentBet === 'draw') {
-                    resultText = '😞 庄家赢，和局下注输掉 ' + betAmount + ' 筹码';
-                }
-            } else {
-                // 和局 (点数相同)
-                if (currentBet === 'draw') {
-                    // 和局通常1赔8，但这里简化1赔8 (本金100返还800？其实常见1赔8，即下注100赢800，总共返还900? 我们简化: 赢8倍利润，即返回本金+8*本金=900)
-                    // 为了简单，我们采用1赔8盈利: 赢得 8*betAmount 利润，加上本金返还 (原本金已扣) 所以总共加回 betAmount*9?
-                    // 但很多地方和局1赔8，即下注100，和局得到900(含本金)。我们已扣100，再给900。
-winAmount = betAmount * 9;   // 本金+8倍盈利
-                    resultText = '🎉 和局！你赢了 ' + (winAmount - betAmount) + ' 筹码 (8倍赔率)';
-                } else {
-                    // 下注闲或庄，和局退回本金
-                    push = true;
-                    winAmount = betAmount;  // 退回本金
-                    resultText = '🔄 和局，退回下注 ' + betAmount + ' 筹码';
-                }
+        // 重置余额到1000并清空状态
+        function resetBalance() {
+            if (gameInProgress) {
+                messageArea.textContent = '⏳ 请等待当前牌局结束';
+                return;
             }
+            balance = 1000;
+            updateBalanceDisplay();
+            saveBalance();
 
-            // 处理资金变动
-            if (winAmount > 0) {
-                bankroll += winAmount;
-            }
-            // 如果push，winAmount等于betAmount，已经加回。 如果输了，不加。
-            // 但和局下注和局时候已加上 winAmount = betAmount*9 等。
-
-            // 更新余额显示
-            bankrollEl.textContent = bankroll;
-
-            // 结果消息
-            if (resultText) {
-                resultMsgEl.textContent = resultText;
-            } else {
-                resultMsgEl.textContent = '结算完成';
-            }
-
-            // 如果余额不足，后续无法下注
-            if (bankroll < betAmount) {
-                resultMsgEl.textContent += ' · 余额不足，请重置';
-            }
-
-            // 清除下注记录，但保留当前桌面直到重置或开始新的一局
-            currentBet = null;
-            gameActive = false;   // 游戏结束，可以开始新的一局（但需要先重置桌面还是直接可以下注？）
-            // 为了让玩家能继续下注，我们需要清空桌面？但是百家乐通常一局结束后，下一局重新发牌，所以桌面清空。
-            // 但是这里如果不清空桌面，玩家还能看到上一局结果。我们允许保留结果直到玩家下注，下注时再清空。
-            // 但我们下注函数 placeBet 会调用 dealCards，而 dealCards 会清空并重新发牌，所以没问题。
-            // 但我们需要在 gameActive = false 时启用下注按钮 (如果余额足够)
-            // 启用按钮前，先把当前桌面保留，但下次下注会覆盖。
-            // 但注意：placeBet 会调用 dealCards，里面会重置 playerCards 和 bankerCards，所以没问题。
-
-            // 重新启用下注按钮 (如果余额足够)
-            refreshButtonsBasedOnBankroll();
-
-            // 如果余额为0，下注按钮禁用，并提示
-            if (bankroll === 0) {
-                resultMsgEl.textContent = '💔 余额耗尽，点击「重新开始」重置筹码';
-            }
+            // 重置所有状态
+            currentBetType = null;
+            betPlaced = false;
+            roundFinished = false;
+            gameInProgress = false;
+            updateBetButtons();
+            setBettingEnabled(true);
+            dealBtn.disabled = false;
+            betAmountInput.value = 50;
+            resetCardDisplay();
+            messageArea.textContent = '余额已重置为 1000 虚拟币。选择下注开始。';
         }
 
         // ---------- 事件绑定 ----------
         function init() {
-            // 下注按钮事件
+            // 加载余额
+            loadBalance();
+
+            // 初始牌面占位
+            resetCardDisplay();
+
+            // 下注按钮点击
             betPlayerBtn.addEventListener('click', () => {
-                if (!gameActive && bankroll >= betAmount) {
-                    placeBet('player');
-                }
+                if (betPlaced || gameInProgress) return;
+                currentBetType = 'player';
+                updateBetButtons();
+                messageArea.textContent = '已选择下注：闲家';
             });
             betBankerBtn.addEventListener('click', () => {
-                if (!gameActive && bankroll >= betAmount) {
-                    placeBet('banker');
-                }
+                if (betPlaced || gameInProgress) return;
+                currentBetType = 'banker';
+                updateBetButtons();
+                messageArea.textContent = '已选择下注：庄家';
             });
-            betDrawBtn.addEventListener('click', () => {
-                if (!gameActive && bankroll >= betAmount) {
-                    placeBet('draw');
+            betTieBtn.addEventListener('click', () => {
+                if (betPlaced || gameInProgress) return;
+                currentBetType = 'tie';
+                updateBetButtons();
+                messageArea.textContent = '已选择下注：和局';
+            });
+
+            // 快速金额按钮
+            quickBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (betPlaced || gameInProgress) return;
+                    const add = parseInt(btn.dataset.quick, 10);
+                    const current = parseInt(betAmountInput.value, 10) || 0;
+                    betAmountInput.value = current + add;
+                });
+            });
+
+            // 发牌按钮
+            dealBtn.addEventListener('click', dealBaccarat);
+
+            // 重置余额按钮
+            resetBalanceBtn.addEventListener('click', resetBalance);
+
+            // 监听金额输入变化，防止负数等 (简单过滤)
+            betAmountInput.addEventListener('change', function() {
+                let val = parseInt(this.value, 10);
+                if (isNaN(val) || val < 1) {
+                    this.value = 1;
+                } else {
+                    this.value = val;
                 }
             });
 
-            // 重置按钮 (完全重置余额)
-            resetBtn.addEventListener('click', () => {
-                fullReset();
-            });
+            // 初始下注类型为空，更新按钮状态
+            updateBetButtons();
 
-            // 初始化UI
-            bankroll = 1000;
-            bankrollEl.textContent = bankroll;
-            clearTable();
-            gameActive = false;
-            currentBet = null;
-            setBetButtonsEnabled(true);
-            resultMsgEl.textContent = '下注并开始';
+            // 余额为零时，发牌按钮可点但会提示（已在dealBaccarat中处理）
+            // 设置初始状态
+            setBettingEnabled(true);
         }
 
-        // 页面加载时启动
+        // 启动
         init();
     })();
 </script>
