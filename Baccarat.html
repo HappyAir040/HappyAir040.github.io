@@ -615,4 +615,94 @@
                     // 和局通常1赔8，但这里简化1赔8 (本金100返还800？其实常见1赔8，即下注100赢800，总共返还900? 我们简化: 赢8倍利润，即返回本金+8*本金=900)
                     // 为了简单，我们采用1赔8盈利: 赢得 8*betAmount 利润，加上本金返还 (原本金已扣) 所以总共加回 betAmount*9?
                     // 但很多地方和局1赔8，即下注100，和局得到900(含本金)。我们已扣100，再给900。
-                    winAmount = betAmount * 
+winAmount = betAmount * 9;   // 本金+8倍盈利
+                    resultText = '🎉 和局！你赢了 ' + (winAmount - betAmount) + ' 筹码 (8倍赔率)';
+                } else {
+                    // 下注闲或庄，和局退回本金
+                    push = true;
+                    winAmount = betAmount;  // 退回本金
+                    resultText = '🔄 和局，退回下注 ' + betAmount + ' 筹码';
+                }
+            }
+
+            // 处理资金变动
+            if (winAmount > 0) {
+                bankroll += winAmount;
+            }
+            // 如果push，winAmount等于betAmount，已经加回。 如果输了，不加。
+            // 但和局下注和局时候已加上 winAmount = betAmount*9 等。
+
+            // 更新余额显示
+            bankrollEl.textContent = bankroll;
+
+            // 结果消息
+            if (resultText) {
+                resultMsgEl.textContent = resultText;
+            } else {
+                resultMsgEl.textContent = '结算完成';
+            }
+
+            // 如果余额不足，后续无法下注
+            if (bankroll < betAmount) {
+                resultMsgEl.textContent += ' · 余额不足，请重置';
+            }
+
+            // 清除下注记录，但保留当前桌面直到重置或开始新的一局
+            currentBet = null;
+            gameActive = false;   // 游戏结束，可以开始新的一局（但需要先重置桌面还是直接可以下注？）
+            // 为了让玩家能继续下注，我们需要清空桌面？但是百家乐通常一局结束后，下一局重新发牌，所以桌面清空。
+            // 但是这里如果不清空桌面，玩家还能看到上一局结果。我们允许保留结果直到玩家下注，下注时再清空。
+            // 但我们下注函数 placeBet 会调用 dealCards，而 dealCards 会清空并重新发牌，所以没问题。
+            // 但我们需要在 gameActive = false 时启用下注按钮 (如果余额足够)
+            // 启用按钮前，先把当前桌面保留，但下次下注会覆盖。
+            // 但注意：placeBet 会调用 dealCards，里面会重置 playerCards 和 bankerCards，所以没问题。
+
+            // 重新启用下注按钮 (如果余额足够)
+            refreshButtonsBasedOnBankroll();
+
+            // 如果余额为0，下注按钮禁用，并提示
+            if (bankroll === 0) {
+                resultMsgEl.textContent = '💔 余额耗尽，点击「重新开始」重置筹码';
+            }
+        }
+
+        // ---------- 事件绑定 ----------
+        function init() {
+            // 下注按钮事件
+            betPlayerBtn.addEventListener('click', () => {
+                if (!gameActive && bankroll >= betAmount) {
+                    placeBet('player');
+                }
+            });
+            betBankerBtn.addEventListener('click', () => {
+                if (!gameActive && bankroll >= betAmount) {
+                    placeBet('banker');
+                }
+            });
+            betDrawBtn.addEventListener('click', () => {
+                if (!gameActive && bankroll >= betAmount) {
+                    placeBet('draw');
+                }
+            });
+
+            // 重置按钮 (完全重置余额)
+            resetBtn.addEventListener('click', () => {
+                fullReset();
+            });
+
+            // 初始化UI
+            bankroll = 1000;
+            bankrollEl.textContent = bankroll;
+            clearTable();
+            gameActive = false;
+            currentBet = null;
+            setBetButtonsEnabled(true);
+            resultMsgEl.textContent = '下注并开始';
+        }
+
+        // 页面加载时启动
+        init();
+    })();
+</script>
+</body>
+</html>
